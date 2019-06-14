@@ -2,10 +2,10 @@
 
 |                |Operation Type   |ENDPOINT
 |----------------|-----------------|---------|
-|Login           |POST             |/api/user/login
-|Register		 |POST	 		   |/api/user/register
-|Check Email availability| GET 	   | /api/user/register/checkEmail/`email`
-|Check Username availability| GET  | /api/user/register/checkUsername/`username`
+|Login           |POST             |/api/v1/user/login
+|Register		 |POST	 		   |/api/v1/user/register
+|Check Email availability| GET 	   | /api/v1/user/register/checkEmail/`email`
+|Check Username availability| GET  | /api/v1/user/register/checkUsername/`username`
 
 ## Login Endpoint
 
