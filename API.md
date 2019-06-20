@@ -1,3 +1,4 @@
+
 # API Doc
 
 |                |Operation Type   |ENDPOINT
@@ -6,6 +7,8 @@
 |Register		 |POST	 		   |/api/v1/user/register
 |Check Email availability| GET 	   | /api/v1/user/register/checkEmail/`email`
 |Check Username availability| GET  | /api/v1/user/register/checkUsername/`username`
+|Submit Score	 |POST			   |/api/v1/user/stats/put
+|Get Average Score | GET          |/api/v1/user/stats/get
 
 ## Login Endpoint
 
@@ -17,7 +20,7 @@ The Login endpoint requires a body in the following format:
 }
 ```
 
-As a Callback you'll receive an access Token which needs to be included in the HTTP Header for every further request.
+As a Callback you'll receive an access TOKENwhich needs to be included in the HTTP Header for every further request.
 
 ### posible Statuscodes:
 |Status	|Description
@@ -76,13 +79,9 @@ Register body format:
 	birth_date: <birth_date> //YYYY-MM-DD
 }
 ```
-As a Callback you'll receive an access Token which needs to be included in the HTTP Header for every further request.
+As a Callback you'll receive an access TOKEN which needs to be included in the HTTP Header for every further request.
 
-```
-{
-	token: <token>
-}
-```
+
 ### posible Statuscodes:
 |Status	|Description
 |-------|----|
@@ -168,4 +167,91 @@ This Endpoint should be called when creating a user to let him know if his chose
 }
 ```
 
-The received status code needs to be included into the [Register Request](#register).
+## Submit Score 
+
+This is one of the Endpoints were the TOKEN needs to be included in the request header. At the moment it only supports basic won/loss and time support but with more already in the works.
+
+### Header:
+`token: <token>`
+
+### Body:
+
+
+```
+{
+	won: <boolean>,
+	time: <time>
+}
+```
+### Successfully added (Code: 200):
+
+```
+{
+	success: true,
+	message: "successfully added"
+}
+```
+
+### No TOKEN provided (Code: 400)
+```
+{
+	success: false,
+	message: "no token provided"
+}
+```
+
+### Wrong Request Body (Code: 400):
+
+```
+{
+	success: false,
+	message: <error message>
+}
+```
+### Invalid TOKEN (Code: 401)
+
+```
+{
+	success: false,
+	message: "Failed to authenticate token"
+}
+```
+
+## Retrieve Score
+
+In this Endpoint the TOKEN needs to be included aswell. At the moment it only supports retrieving average stats with more advanced option to come.
+
+### Header:
+`token: <token>`
+
+
+### Successfully added (Code: 200):
+
+```
+{
+	success: true,
+	won: <win percentage>,
+	time: <avg time needed>
+}
+```
+
+### No TOKEN provided (Code: 400)
+```
+{
+	success: false,
+	message: "no token provided"
+}
+```
+### Invalid TOKEN (Code: 401)
+
+```
+{
+	success: false,
+	message: "Failed to authenticate token"
+}
+```
+
+
+
+
+
