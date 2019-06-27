@@ -1,14 +1,17 @@
 
+
 # API Doc
 
-|                |Operation Type   |ENDPOINT
+|                |RequestType   |ENDPOINT
 |----------------|-----------------|---------|
 |Login           |POST             |/api/v1/user/login
 |Register		 |POST	 		   |/api/v1/user/register
 |Check Email availability| GET 	   | /api/v1/user/register/checkEmail/`email`
 |Check Username availability| GET  | /api/v1/user/register/checkUsername/`username`
 |Submit Score	 |POST			   |/api/v1/user/stats/put
-|Get Average Score | GET          |/api/v1/user/stats/get
+|Get Average Score | GET           |/api/v1/user/stats/get
+|Get Best Time 	 |GET			   |/api/v1/user/stats/getbesttime
+|Get Times Played 	|GET		   |/api/v1/user/stats/gettimesplayed
 
 ## Login Endpoint
 
@@ -217,7 +220,7 @@ This is one of the Endpoints were the TOKEN needs to be included in the request 
 }
 ```
 
-## Retrieve Score
+## Retrieve  Average Score
 
 In this Endpoint the TOKEN needs to be included aswell. At the moment it only supports retrieving average stats with more advanced option to come.
 
@@ -232,6 +235,72 @@ In this Endpoint the TOKEN needs to be included aswell. At the moment it only su
 	success: true,
 	won: <win percentage>,
 	time: <avg time needed>
+}
+```
+
+### No TOKEN provided (Code: 400)
+```
+{
+	success: false,
+	message: "no token provided"
+}
+```
+### Invalid TOKEN (Code: 401)
+
+```
+{
+	success: false,
+	message: "Failed to authenticate token"
+}
+```
+
+## Get Best Time
+
+In this Endpoint the TOKEN needs to be included aswell. At the moment it only supports retrieving average stats with more advanced option to come.
+
+### Header:
+`token: <token>`
+
+
+### Successfully added (Code: 200):
+
+```
+{
+	success: true,
+	time: <best time>
+}
+```
+
+### No TOKEN provided (Code: 400)
+```
+{
+	success: false,
+	message: "no token provided"
+}
+```
+### Invalid TOKEN (Code: 401)
+
+```
+{
+	success: false,
+	message: "Failed to authenticate token"
+}
+```
+
+## Get Times Played
+
+In this Endpoint the TOKEN needs to be included aswell. At the moment it only supports retrieving average stats with more advanced option to come.
+
+### Header:
+`token: <token>`
+
+
+### Successfully added (Code: 200):
+
+```
+{
+	success: true,
+	played: <times played>
 }
 ```
 
