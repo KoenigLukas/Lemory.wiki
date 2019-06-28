@@ -1,5 +1,6 @@
 
 
+
 # API Doc
 
 |                |RequestType   |ENDPOINT
@@ -12,6 +13,7 @@
 |Get Average Score | GET           |/api/v1/user/stats/get
 |Get Best Time 	 |GET			   |/api/v1/user/stats/getbesttime
 |Get Times Played 	|GET		   |/api/v1/user/stats/gettimesplayed
+|Reset Stats		|DELETE		   |/api/v1/user/stats/reset
 
 ## Login Endpoint
 
@@ -301,6 +303,39 @@ In this Endpoint the TOKEN needs to be included aswell. At the moment it only su
 {
 	success: true,
 	played: <times played>
+}
+```
+
+### No TOKEN provided (Code: 400)
+```
+{
+	success: false,
+	message: "no token provided"
+}
+```
+### Invalid TOKEN (Code: 401)
+
+```
+{
+	success: false,
+	message: "Failed to authenticate token"
+}
+```
+
+## Reset Stats
+
+In this Endpoint the TOKEN needs to be included aswell. At the moment it only supports retrieving average stats with more advanced option to come.
+
+### Header:
+`token: <token>`
+
+
+### Successfully deleted(Code: 200):
+
+```
+{
+	success: true,
+	message: "successfully deleted"
 }
 ```
 
